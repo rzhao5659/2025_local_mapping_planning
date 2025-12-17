@@ -1,0 +1,7 @@
+<launch>
+    <node pkg="planning" exec="mock_rover" name="mock_rover">
+        <param name="cmd_twist_topic" value="/autonomous/planning/mppi_twist"/>
+        <!-- <param name="cmd_twist_topic" value="/cmd_vel"/> -->
+        <param name="map" value="$(find-pkg-share planning)/rviz/map2.png" />
+    </node>
+</launch>

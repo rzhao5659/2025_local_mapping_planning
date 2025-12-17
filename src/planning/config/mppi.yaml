@@ -1,0 +1,37 @@
+mppi_planner:
+  ros__parameters:
+    # TF related
+    base_link_frame: "base_link" # "zed_camera_link"
+    map_frame: "map" # "odom"
+
+    # input nav_msg/msg/OccupancyGrid map
+    costmap_topic: "/costmap"
+
+    # rviz: Keep first option false always (slow) unless debug.
+    visualize_rollouts: false
+    visualize_best_rollout: true
+
+    # debug mode
+    debug_mode: false
+
+    # MPPI parameters (explained in README.md)
+    within_goal_distance: 1.0
+    dist_weight: 2.0
+    T: 40
+    N: [200, 100]
+    v_variance: 0.10
+    w_variance: 0.30
+    n_iterations: 2
+    dt: 0.1
+    reset_nom_control_distance: 5.0
+    temperature: 0.5
+    gamma: 0.001
+
+    # limits commanded velocity to feasible values
+    track_width: 1.1
+    v_max: 1.6
+
+    # No progress/stuck detection
+    no_progress_time_limit : 1000  # seconds in integer
+    no_progress_dist: 0.5
+    recovery_w: 0.3

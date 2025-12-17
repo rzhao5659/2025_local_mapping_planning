@@ -1,0 +1,53 @@
+grid_map_filter_chain:
+  ros__parameters:
+
+    input_topic: /elevation_map  # When running test_filter_chain, put this back to /grid_map.  When deployed, set this to /elevation_map
+    output_topic: /filtered_map
+    output_costmap_map_topic: /costmap
+    cost_threshold: 0.95 # Aggregate risk cost below this is considered as free in occupancy grid.
+    layers_to_publish: ["elevation_inpainted", "inflated_aggregate_risk"] # /filtered_map will only retain these layers. Assumed to be ordered.
+    # layers_to_publish: ["elevation_inpainted", "slope_risk", "roughness_risk", "step_risk", "aggregate_risk", "inflated_aggregate_risk"]
+
+    filters:
+      # Inpaints/fills holes in the map with average height found in a circular neighborhood.
+      filter1:
+        name: inpaint_with_avg
+        type: gridMapFilters/InpaintWithAvgFilter
+        params:
+          input_layer: elevation
+          output_layer: elevation_inpainted
+          radius: 0.2 # [m]
+
+      # min,max quantities is for linear interpolation of cost between 0 to 1.
+      # Anything below min is truncated to 0, anything higher than max is truncated to 1.
+      # Outputs layers `slope_risk`, `roughness_risk`, `step_risk`
+      filter2:
+        name: geometric_risk
+        type: gridMapFilters/GeometricRiskFilter
+        params:
+          elevation_layer: elevation_inpainted  # elevation_inpainted
+          debug_mode: false
+          plane_fit_window_size: 0.8 # square length [m] over which we locally fit a plane, and compute inclination and roughness.
+          step_window_size: 0.2 # square length [m] over which we compute step risk.
+          min_inclination: 20.0
+          max_inclination: 50.0 # Angle between map's z axis and normal vector of a locally fitted plane [deg]
+          min_roughness: 0.10
+          max_roughness: 0.30 # Standard Deviation from locally fitted plane [m]
+          min_step: 0.05
+          max_step: 0.30 # Height difference between max and min heights observed [m]
+
+      filter3:
+        name: aggregate_risk
+        type: gridMapFilters/MaxAcrossLayersFilter
+        params:
+          input_layers: ["slope_risk", "roughness_risk", "step_risk"]
+          output_layer: "aggregate_risk"
+
+      filter4:
+        name: inflate_costmap
+        type: gridMapFilters/MaxInRadiusFilter
+        params:
+          input_layer: "aggregate_risk"
+          output_layer: "inflated_aggregate_risk"
+          # radius: 0.7
+          radius: 1.0

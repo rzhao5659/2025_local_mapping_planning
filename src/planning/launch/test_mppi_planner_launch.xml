@@ -1,0 +1,5 @@
+<launch>
+    <node pkg="planning" exec="test_mppi_planner" name="mppi_planner">
+        <param from="$(find-pkg-share planning)/config/mppi.yaml" />
+    </node>
+</launch>

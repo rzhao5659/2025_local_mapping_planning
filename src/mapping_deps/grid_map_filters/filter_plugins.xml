@@ -1,0 +1,34 @@
+<class_libraries>
+  <library path="inpaint_with_avg_filter">
+    <class name="gridMapFilters/InpaintWithAvgFilter" type="grid_map::InpaintWithAvgFilter&lt;grid_map::GridMap&gt;" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+      <description>
+        Compute for each invalid cell of a layer the average value inside certain radius.
+      </description>
+    </class>
+  </library>
+
+  <library path="geometric_risk_filter">
+    <class name="gridMapFilters/GeometricRiskFilter" type="grid_map::GeometricRiskFilter&lt;grid_map::GridMap&gt;" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+      <description>
+        Computes geometric risk related layers.
+      </description>
+    </class>
+  </library>
+
+  <library path="max_across_layers_filter">
+    <class name="gridMapFilters/MaxAcrossLayersFilter" type="grid_map::MaxAcrossLayersFilter&lt;grid_map::GridMap&gt;" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+      <description>
+        Pointwise maximum across layers specified.
+      </description>
+    </class>
+  </library>
+
+  <library path="max_in_radius_filter">
+    <class name="gridMapFilters/MaxInRadiusFilter" type="grid_map::MaxInRadiusFilter&lt;grid_map::GridMap&gt;" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+      <description>
+        Compute for each cell of a layer the maximum value inside a radius.
+      </description>
+    </class>
+  </library>
+
+</class_libraries>

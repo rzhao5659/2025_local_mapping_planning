@@ -1,0 +1,22 @@
+image_to_gridmap:
+  # This takes a grayscale image, and maps black to min_height (white to max_height) at layer "elevation"
+  # Note that you could take terrain.png, change max_height to test for different slopes.
+  ros__parameters:
+    image_topic: "/image"
+    resolution: 0.10
+    map_frame_id: "map"
+    min_height: 0.0
+    max_height: 3.0
+
+# Don't really need this unless you really want OccupancyGrid Message.
+# grid_map_visualization:
+#   ros__parameters:
+#     grid_map_topic: /filtered_map # Input GridMap topic
+#     grid_map_visualizations: [costmap] # Output topics that can be visualized.
+#     costmap:
+#       type: occupancy_grid  #nav_msgs/msg/OccupancyGrid Message
+#       params:
+#         layer: aggregate_risk
+#         data_min: 0.0  # ROS2 occupancy grid uses integer [0-255], so this just scales data to this range.
+#         data_max: 1.0
+
